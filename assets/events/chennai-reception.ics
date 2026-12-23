@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ranjani and Aditya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chennai-reception@ranjani-aditya-wedding
+DTSTAMP:20261222T150000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Wedding Reception – Chennai | Ranjani & Aditya
+LOCATION:KMS Mahal\, No. 1\, Pallavaram–Thoraipakkam 200 Feet Road\, Old Pallavaram\, Chennai\, Tamil Nadu 600117\, India
+DESCRIPTION:Wedding reception at KMS Mahal\, Chennai. Event time to be confirmed.
+END:VEVENT
+END:VCALENDAR

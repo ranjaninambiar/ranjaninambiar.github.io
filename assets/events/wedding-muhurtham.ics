@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ranjani and Aditya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wedding-muhurtham@ranjani-aditya-wedding
+DTSTAMP:20261222T150000Z
+DTSTART;TZID=Asia/Kolkata:20270401T080000
+DTEND;TZID=Asia/Kolkata:20270401T090000
+SUMMARY:Wedding – Thalliketu Muhurtham | Ranjani & Aditya
+LOCATION:Sree Vadakkunnathan Temple\, Thrissur\, Kerala\, India
+DESCRIPTION:Thalliketu Muhurtham\, 8:00–9:00 AM. Lunch and gathering thereafter at Rohini Hall\, Paramekavu Convention Centre\, Thrissur.
+END:VEVENT
+END:VCALENDAR

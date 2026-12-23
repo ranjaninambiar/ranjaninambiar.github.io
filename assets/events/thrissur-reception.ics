@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ranjani and Aditya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:thrissur-reception@ranjani-aditya-wedding
+DTSTAMP:20261222T150000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Wedding Reception – Thrissur | Ranjani & Aditya
+LOCATION:THE PALAZZO – Chakolas\, Cheroor Road\, Peringavu\, Thrissur\, Kerala 680008\, India
+DESCRIPTION:Wedding reception at THE PALAZZO – Chakolas\, Thrissur. Event time to be confirmed.
+END:VEVENT
+END:VCALENDAR

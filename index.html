@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4ea">
+  <meta name="description" content="Ranjani and Aditya's wedding invitation.">
+  <title>Ranjani & Aditya | Welcome</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cover-page">
+  <main class="door-cover" aria-label="Wedding invitation opening">
+    <img
+      class="door-cover__gif"
+      src="assets/temple-doors-opening.gif"
+      alt="Traditional carved wooden temple doors opening"
+      draggable="false"
+      fetchpriority="high"
+    >
+    <button class="door-cover__continue" type="button" aria-label="Continue to the wedding invitation"></button>
+  </main>
+  <script>
+    (() => {
+      let navigating = false;
+      let doorsOpen = false;
+      const goToInvitation = () => {
+        if (navigating) return;
+        navigating = true;
+        document.body.classList.add('cover-leaving');
+        window.setTimeout(() => { window.location.href = 'invitation.html'; }, 320);
+      };
+
+      // Let the door animation complete before accepting a swipe or tap.
+      window.setTimeout(() => { doorsOpen = true; }, 2150);
+      window.setTimeout(goToInvitation, 3850);
+
+      let touchStartY = null;
+      window.addEventListener('touchstart', (event) => {
+        touchStartY = event.changedTouches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchend', (event) => {
+        if (touchStartY === null) return;
+        const delta = touchStartY - event.changedTouches[0].clientY;
+        if (doorsOpen && delta > 32) goToInvitation();
+        touchStartY = null;
+      }, { passive: true });
+      window.addEventListener('wheel', (event) => {
+        if (doorsOpen && event.deltaY > 10) goToInvitation();
+      }, { passive: true });
+      document.querySelector('.door-cover__continue').addEventListener('click', () => {
+        if (doorsOpen) goToInvitation();
+      });
+      window.addEventListener('keydown', (event) => {
+        if (doorsOpen && ['ArrowDown', 'PageDown', 'Enter', ' '].includes(event.key)) goToInvitation();
+      });
+    })();
+  </script>
+</body>
+</html>
