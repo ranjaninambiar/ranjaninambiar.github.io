@@ -265,6 +265,23 @@
     <a class="back-to-top" href="#top">Back to the beginning ↑</a>
   </footer>
 
+  <button
+    class="music-toggle"
+    id="musicToggle"
+    type="button"
+    aria-label="Play wedding music"
+    aria-pressed="false"
+    title="Play wedding music"
+  >
+    <svg class="music-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="speaker-shape" d="M4 10v4h4l5 4V6l-5 4H4Z"/>
+      <path class="sound-waves" d="M16 9.2a4 4 0 0 1 0 5.6M18.7 6.8a7.5 7.5 0 0 1 0 10.4"/>
+      <path class="muted-mark" d="m16 9 5 6m0-6-5 6"/>
+    </svg>
+  </button>
+  <audio id="weddingAudio" preload="none" loop src="assets/neelashalabame.mp3"></audio>
+
+
   <script src="script.js"></script>
 </body>
 </html>

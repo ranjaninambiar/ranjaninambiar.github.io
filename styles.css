@@ -18,27 +18,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 
-/* Page 1: the doors are a separate GIF; the invitation image is never embedded here. */
-html:has(body.cover-page), body.cover-page { width: 100%; min-height: 100%; height: 100%; overflow: hidden; background: #f8f4ea; }
-.door-cover {
-  position: fixed; inset: 0; display: grid; place-items: center;
-  width: 100vw; height: 100vh; height: 100svh; height: 100dvh;
-  overflow: hidden; background: #f8f4ea; touch-action: pan-y;
-  transition: opacity .32s ease, transform .32s ease;
-}
-.door-cover__gif {
-  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
-  user-select: none; -webkit-user-drag: none;
-}
-.door-cover__continue { position: absolute; inset: 0; border: 0; background: transparent; cursor: pointer; }
-.door-cover__continue:focus-visible { outline: 2px solid var(--gold); outline-offset: -8px; }
-.cover-leaving .door-cover { opacity: 0; transform: scale(1.01); }
-@media (min-aspect-ratio: 3/4) {
-  .door-cover__gif { width: auto; max-width: 100vw; height: 100%; object-fit: contain; }
-}
-@media (prefers-reduced-motion: reduce) { .door-cover { transition: none; } }
-
-/* Page 2: long-scroll invitation. */
+/* Long-scroll wedding invitation: direct root landing page. */
 .invitation-page { overflow-x: hidden; }
 .topbar {
   position: sticky; top: 0; z-index: 20; width: 100%; min-height: 62px;
@@ -155,6 +135,7 @@ html:has(body.cover-page), body.cover-page { width: 100%; min-height: 100%; heig
   color: var(--ink);
   font: 400 13px/1.6 var(--serif);
 }
+
 .family-origin {
   margin: 5px 0 0;
   color: var(--sage-deep);
@@ -323,24 +304,18 @@ html:has(body.cover-page), body.cover-page { width: 100%; min-height: 100%; heig
   padding-top: 3px;
   color: var(--gold);
 }
-
 .event-date span {
   font-size: 7px;
   font-weight: 600;
   letter-spacing: 1.7px;
   line-height: 1.3;
 }
-
 .event-date strong {
   display: block;
+  margin: 2px 0 3px;
   color: var(--ink);
   font: 400 38px/1.15 var(--serif);
-  margin: 2px 0 3px;
 }
-
-/* .event-date { display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 3px; color: var(--gold); }
-.event-date span { font-size: 7px; font-weight: 600; letter-spacing: 1.7px; }
-.event-date strong { color: var(--ink); font: 400 38px/.98 var(--serif); } */
 .event-location { margin: 4px 0 5px; color: var(--sage-deep); font-size: 8px; font-weight: 600; letter-spacing: 1.8px; }
 .event-copy h3 { margin: 0 0 5px; font: 400 29px/1.1 var(--serif); }
 .event-time { margin: 3px 0; color: #846f50; font: 500 11px var(--sans); letter-spacing: .6px; }
@@ -398,6 +373,51 @@ html:has(body.cover-page), body.cover-page { width: 100%; min-height: 100%; heig
   margin-bottom: 10px;
 }
 
+
+
+/* Simple circular mute/unmute control. */
+.music-toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(179, 155, 112, .78);
+  border-radius: 50%;
+  background: rgba(248, 244, 234, .97);
+  color: #754437;
+  box-shadow: 0 4px 16px rgba(70, 58, 47, .14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.music-toggle:hover {
+  background: #f1eadb;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(70, 58, 47, .17);
+}
+.music-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.music-toggle__icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.music-toggle .muted-mark { display: none; }
+.music-toggle.is-muted .sound-waves { display: none; }
+.music-toggle.is-muted .muted-mark { display: block; }
+
 /* Gentle section reveals; content remains visible if JavaScript is unavailable. */
 .js-ready [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
 .js-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
@@ -437,27 +457,16 @@ html:has(body.cover-page), body.cover-page { width: 100%; min-height: 100%; heig
   .family-name { margin-bottom: 10px; font-size: 35px; }
   .family-detail-group { margin-top: 10px; }
   .family-detail-main { font-size: 13px; line-height: 1.55; }
-  .family-origin {
-  margin: 5px 0 0;
-  color: var(--sage-deep);
-  font-family: var(--sans);
-  font-size: 4px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  line-height: 0.5;
-  text-transform: uppercase;
-}
   .family-ornament { margin: 22px auto; }
   .sibling-note { margin-top: 14px; }
   .celebrations { padding: 39px 0 22px; }
   .event-list { margin-top: 26px; }
   .event-card { grid-template-columns: 52px minmax(0,1fr) 10px; gap: 12px; padding: 21px 0 22px; }
   .event-date strong {
-  font-size: 34px;
-  line-height: 1.15;
-  margin-bottom: 4px;
+    margin-bottom: 4px;
+    font-size: 34px;
+    line-height: 1.15;
   }
-  /* .event-date strong { font-size: 34px; } */
   .event-copy h3 { font-size: 27px; }
   .event-note { font-size: 13px; }
   .event-actions { gap: 7px; margin-top: 14px; }
